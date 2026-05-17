@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Vocabulary TV</title>
+  <style>
+    body {
+      margin: 0;
+      background: #373737;
+      color: #ffffff;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .tv-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+    .topbar, .card, .lesson-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+    .topbar {
+      overflow: hidden;
+    }
+    .brand {
+      float: left;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .stats {
+      float: right;
+      text-align: right;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    .main {
+      margin-top: 18px;
+    }
+    .card {
+      min-height: 360px;
+      text-align: center;
+    }
+    .lesson-line {
+      color: #ffd166;
+      font-size: 24px;
+      margin-top: 6px;
+    }
+    .lesson-cn {
+      color: #d6dde8;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+    .word {
+      font-size: 86px;
+      font-weight: bold;
+      line-height: 1.05;
+      margin: 34px 0 14px;
+      word-break: break-word;
+    }
+    .chinese {
+      color: #ffe7a6;
+      font-size: 42px;
+      min-height: 56px;
+      margin-top: 10px;
+    }
+    .chinese.hidden {
+      visibility: hidden;
+    }
+    .hint {
+      color: #b9c2cf;
+      font-size: 20px;
+      margin-top: 12px;
+    }
+    .controls {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      min-width: 130px;
+      margin: 8px 6px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #1f2d3d;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: #2f855a;
+    }
+    .btn.warn {
+      background: #d69e2e;
+    }
+    .btn.accent {
+      background: #3182ce;
+    }
+    .btn:active {
+      opacity: 0.85;
+    }
+    .lesson-panel {
+      margin-top: 18px;
+    }
+    .panel-title {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: #dce4ef;
+    }
+    .tags {
+      margin: -6px;
+      overflow: hidden;
+    }
+    .tag {
+      float: left;
+      margin: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .tag.current {
+      background: #ffd166;
+      color: #132238;
+      font-weight: bold;
+    }
+    .tag.known {
+      color: rgba(255,255,255,0.5);
+    }
+    .tag.current.known {
+      color: #132238;
+    }
+    .footer-note {
+      color: #98a4b5;
+      font-size: 16px;
+      margin-top: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="tv-shell">
+    <div class="topbar">
+      <div class="brand">Vocabulary TV</div>
+      <div class="stats">
+        <div id="tv-progress">0 / 0</div>
+        <div id="tv-known">已掌握 0</div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="card">
+        <div class="lesson-line" id="tv-lesson"></div>
+        <div class="lesson-cn" id="tv-lesson-cn"></div>
+        <div class="word" id="tv-word">Loading...</div>
+        <div class="chinese hidden" id="tv-chinese">&nbsp;</div>
+        <div class="hint" id="tv-status">准备中...</div>
+        <div class="controls">
+          <button class="btn" id="btn-prev-lesson">上一课</button>
+          <button class="btn" id="btn-prev-word">上一个</button>
+          <button class="btn accent" id="btn-speak">朗读</button>
+          <button class="btn" id="btn-toggle-chinese">显示中文</button>
+          <button class="btn active" id="btn-known">标记已掌握</button>
+          <button class="btn warn" id="btn-next-unknown">下一个未掌握</button>
+          <button class="btn" id="btn-next-word">下一个</button>
+          <button class="btn" id="btn-next-lesson">下一课</button>
+        </div>
+      </div>
+      <div class="lesson-panel">
+        <div class="panel-title">本课单词</div>
+        <div class="tags" id="tv-tags"></div>
+      </div>
+      <div class="footer-note">电视浏览器兼容版。如果主页面空白，请使用这个地址：/tv.html</div>
+    </div>
+  </div>
+  <script src="./tv-data.js"></script>
+  <script src="./tv-app.js"></script>
+</body>
+</html>
